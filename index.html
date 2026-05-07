@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Table 1</h2>
+
+    <table border="1" id="table1"></table>
+
+    <br><br>
+
+    <h2>Table 2</h2>
+
+    <table border="1">
+        <tr>
+            <th>Category</th>
+            <th>Value</th>
+        </tr>
+
+        <tr>
+            <td>Alpha</td>
+            <td id="alpha"></td>
+        </tr>
+
+        <tr>
+            <td>Beta</td>
+            <td id="beta"></td>
+        </tr>
+
+        <tr>
+            <td>Charlie</td>
+            <td id="charlie"></td>
+        </tr>
+
+    </table>
+
+    <script>
+
+        fetch("Table_Input(1).csv")
+            .then(x => x.text())
+            .then(data => {
+
+                let rows = data.trim().split("\n");
+
+                let values = {};
+
+                rows.forEach(r => {
+
+                    let col = r.split(",");
+
+                    table1.innerHTML += `
+        <tr>
+            <td>${col[0]}</td>
+            <td>${col[1]}</td>
+        </tr>
+        `;
+
+                    values[col[0]] = Number(col[1]);
+
+                });
+
+                alpha.innerHTML = values["A5"] + values["A20"];
+
+                beta.innerHTML = values["A15"] / values["A7"];
+
+                charlie.innerHTML = values["A13"] * values["A12"];
+
+            });
+
+    </script>
+
+</body>
+
+</html>
